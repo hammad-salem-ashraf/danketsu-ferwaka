@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "karate": "Karate",
+    "athletes": "Athletes",
+    "clubs": "Clubs",
+    "coaches": "Coaches",
+    "officials": "Officials",
+    "competitions": "Competitions",
+    "rankings": "Rankings",
+    "grading": "Belt Grading",
+    "news": "News",
+    "media": "Media",
+    "documents": "Documents",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard"
+  },
+  "hero": {
+    "eyebrow": "Rwanda Karate Federation (FERWAKA)",
+    "title": "Building Rwanda's Next Generation of Karate Champions",
+    "subtitle": "Developing athletes, strengthening clubs and promoting karate excellence across Rwanda and beyond.",
+    "join": "Join Karate",
+    "competitions": "Upcoming Competitions"
+  },
+  "stats": {
+    "athletes": "Registered Athletes",
+    "clubs": "Affiliated Clubs",
+    "coaches": "Certified Coaches",
+    "events": "Annual Events"
+  },
+  "values": {
+    "discipline": "Discipline",
+    "excellence": "Excellence",
+    "respect": "Respect",
+    "sportsmanship": "Sportsmanship",
+    "unity": "Unity",
+    "championship": "Championship"
+  },
+  "common": {
+    "search": "Search...",
+    "filter": "Filter",
+    "all": "All",
+    "viewMore": "View Details",
+    "register": "Register Now",
+    "download": "Download",
+    "preview": "Preview",
+    "submit": "Submit Application",
+    "close": "Close",
+    "status": "Status",
+    "date": "Date",
+    "venue": "Venue",
+    "points": "Points",
+    "gold": "Gold",
+    "silver": "Silver",
+    "bronze": "Bronze"
+  }
+}

@@ -309,8 +309,7 @@ function Index() {
                 <h3 className="mt-2 text-base font-semibold">{n.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground normal-case">{n.excerpt}</p>
                 <Link
-                  to="/news/$slug"
-                  params={{ slug: n.slug }}
+                  to="/news"
                   className="mt-4 inline-flex items-center gap-2 font-display text-xs tracking-widest text-primary uppercase"
                 >
                   Read article <ArrowRight className="size-4" />

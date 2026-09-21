@@ -10,6 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as KarateRouteImport } from './routes/karate'
+import { Route as AthletesRouteImport } from './routes/athletes'
+import { Route as ClubsRouteImport } from './routes/clubs'
+import { Route as CoachesRouteImport } from './routes/coaches'
+import { Route as OfficialsRouteImport } from './routes/officials'
+import { Route as CompetitionsRouteImport } from './routes/competitions'
+import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as GradingRouteImport } from './routes/grading'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as MediaRouteImport } from './routes/media'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AdminRouteImport } from './routes/admin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -17,26 +33,242 @@ const IndexRoute = IndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const KarateRoute = KarateRouteImport.update({
+  id: '/karate',
+  path: '/karate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const AthletesRoute = AthletesRouteImport.update({
+  id: '/athletes',
+  path: '/athletes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const ClubsRoute = ClubsRouteImport.update({
+  id: '/clubs',
+  path: '/clubs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const CoachesRoute = CoachesRouteImport.update({
+  id: '/coaches',
+  path: '/coaches',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const OfficialsRoute = OfficialsRouteImport.update({
+  id: '/officials',
+  path: '/officials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const CompetitionsRoute = CompetitionsRouteImport.update({
+  id: '/competitions',
+  path: '/competitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const RankingsRoute = RankingsRouteImport.update({
+  id: '/rankings',
+  path: '/rankings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const GradingRoute = GradingRouteImport.update({
+  id: '/grading',
+  path: '/grading',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/karate': typeof KarateRoute
+  '/athletes': typeof AthletesRoute
+  '/clubs': typeof ClubsRoute
+  '/coaches': typeof CoachesRoute
+  '/officials': typeof OfficialsRoute
+  '/competitions': typeof CompetitionsRoute
+  '/rankings': typeof RankingsRoute
+  '/grading': typeof GradingRoute
+  '/news': typeof NewsRoute
+  '/media': typeof MediaRoute
+  '/documents': typeof DocumentsRoute
+  '/contact': typeof ContactRoute
+  '/join': typeof JoinRoute
+  '/login': typeof LoginRoute
+  '/admin': typeof AdminRoute
 }
+
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/karate': typeof KarateRoute
+  '/athletes': typeof AthletesRoute
+  '/clubs': typeof ClubsRoute
+  '/coaches': typeof CoachesRoute
+  '/officials': typeof OfficialsRoute
+  '/competitions': typeof CompetitionsRoute
+  '/rankings': typeof RankingsRoute
+  '/grading': typeof GradingRoute
+  '/news': typeof NewsRoute
+  '/media': typeof MediaRoute
+  '/documents': typeof DocumentsRoute
+  '/contact': typeof ContactRoute
+  '/join': typeof JoinRoute
+  '/login': typeof LoginRoute
+  '/admin': typeof AdminRoute
 }
+
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/karate': typeof KarateRoute
+  '/athletes': typeof AthletesRoute
+  '/clubs': typeof ClubsRoute
+  '/coaches': typeof CoachesRoute
+  '/officials': typeof OfficialsRoute
+  '/competitions': typeof CompetitionsRoute
+  '/rankings': typeof RankingsRoute
+  '/grading': typeof GradingRoute
+  '/news': typeof NewsRoute
+  '/media': typeof MediaRoute
+  '/documents': typeof DocumentsRoute
+  '/contact': typeof ContactRoute
+  '/join': typeof JoinRoute
+  '/login': typeof LoginRoute
+  '/admin': typeof AdminRoute
 }
+
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/karate'
+    | '/athletes'
+    | '/clubs'
+    | '/coaches'
+    | '/officials'
+    | '/competitions'
+    | '/rankings'
+    | '/grading'
+    | '/news'
+    | '/media'
+    | '/documents'
+    | '/contact'
+    | '/join'
+    | '/login'
+    | '/admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/karate'
+    | '/athletes'
+    | '/clubs'
+    | '/coaches'
+    | '/officials'
+    | '/competitions'
+    | '/rankings'
+    | '/grading'
+    | '/news'
+    | '/media'
+    | '/documents'
+    | '/contact'
+    | '/join'
+    | '/login'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/karate'
+    | '/athletes'
+    | '/clubs'
+    | '/coaches'
+    | '/officials'
+    | '/competitions'
+    | '/rankings'
+    | '/grading'
+    | '/news'
+    | '/media'
+    | '/documents'
+    | '/contact'
+    | '/join'
+    | '/login'
+    | '/admin'
   fileRoutesById: FileRoutesById
 }
+
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  KarateRoute: typeof KarateRoute
+  AthletesRoute: typeof AthletesRoute
+  ClubsRoute: typeof ClubsRoute
+  CoachesRoute: typeof CoachesRoute
+  OfficialsRoute: typeof OfficialsRoute
+  CompetitionsRoute: typeof CompetitionsRoute
+  RankingsRoute: typeof RankingsRoute
+  GradingRoute: typeof GradingRoute
+  NewsRoute: typeof NewsRoute
+  MediaRoute: typeof MediaRoute
+  DocumentsRoute: typeof DocumentsRoute
+  ContactRoute: typeof ContactRoute
+  JoinRoute: typeof JoinRoute
+  LoginRoute: typeof LoginRoute
+  AdminRoute: typeof AdminRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,12 +280,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/karate': {
+      id: '/karate'
+      path: '/karate'
+      fullPath: '/karate'
+      preLoaderRoute: typeof KarateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/athletes': {
+      id: '/athletes'
+      path: '/athletes'
+      fullPath: '/athletes'
+      preLoaderRoute: typeof AthletesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs': {
+      id: '/clubs'
+      path: '/clubs'
+      fullPath: '/clubs'
+      preLoaderRoute: typeof ClubsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coaches': {
+      id: '/coaches'
+      path: '/coaches'
+      fullPath: '/coaches'
+      preLoaderRoute: typeof CoachesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/officials': {
+      id: '/officials'
+      path: '/officials'
+      fullPath: '/officials'
+      preLoaderRoute: typeof OfficialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitions': {
+      id: '/competitions'
+      path: '/competitions'
+      fullPath: '/competitions'
+      preLoaderRoute: typeof CompetitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rankings': {
+      id: '/rankings'
+      path: '/rankings'
+      fullPath: '/rankings'
+      preLoaderRoute: typeof RankingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grading': {
+      id: '/grading'
+      path: '/grading'
+      fullPath: '/grading'
+      preLoaderRoute: typeof GradingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  KarateRoute: KarateRoute,
+  AthletesRoute: AthletesRoute,
+  ClubsRoute: ClubsRoute,
+  CoachesRoute: CoachesRoute,
+  OfficialsRoute: OfficialsRoute,
+  CompetitionsRoute: CompetitionsRoute,
+  RankingsRoute: RankingsRoute,
+  GradingRoute: GradingRoute,
+  NewsRoute: NewsRoute,
+  MediaRoute: MediaRoute,
+  DocumentsRoute: DocumentsRoute,
+  ContactRoute: ContactRoute,
+  JoinRoute: JoinRoute,
+  LoginRoute: LoginRoute,
+  AdminRoute: AdminRoute,
 }
+
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
