@@ -76,6 +76,120 @@ router.post("/athletes", (req, res) => {
   res.status(201).json(newAthlete);
 });
 
+// Mock clubs in-memory store
+let mockClubs = [
+  {
+    slug: "kigali-shotokan",
+    name: "Kigali Shotokan Dojo",
+    province: "Kigali City",
+    district: "Gasabo",
+    city: "Kigali",
+    headCoach: "Sensei Emmanuel Habimana",
+    email: "shotokan.kigali@ferwaka.rw",
+    phone: "+250 788 123 456",
+    athletes: 64,
+    founded: 2012,
+    schedule: "Mon, Wed, Fri 18:00 - 20:00",
+    description: "Premier traditional Shotokan dojo focusing on kata excellence and youth development.",
+  },
+  {
+    slug: "amahoro-karate-club",
+    name: "Amahoro Karate Club",
+    province: "Kigali City",
+    district: "Gasabo",
+    city: "Kigali",
+    headCoach: "Sensei Claude Nkurunziza",
+    email: "amahoro.dojo@ferwaka.rw",
+    phone: "+250 788 234 567",
+    athletes: 52,
+    founded: 2015,
+    schedule: "Tue, Thu 17:30 - 19:30 | Sat 09:00 - 11:00",
+    description: "Dynamic kumite-focused dojo operating adjacent to Amahoro National Stadium.",
+  },
+];
+
+// --- CLUBS ENDPOINTS ---
+router.get("/clubs", (req, res) => {
+  const { province, search } = req.query;
+  let result = [...mockClubs];
+  if (province && province !== "All") {
+    result = result.filter((c) => c.province === province);
+  }
+  if (search) {
+    const q = search.toLowerCase();
+    result = result.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.headCoach.toLowerCase().includes(q) ||
+        c.district.toLowerCase().includes(q) ||
+        c.city.toLowerCase().includes(q)
+    );
+  }
+  res.json({ total: result.length, data: result });
+});
+
+router.post("/clubs", requireRole(["SUPER_ADMIN", "FEDERATION_ADMIN"]), (req, res) => {
+  const { name, province, district, city, headCoach, email, phone, athletes, founded, schedule, description } = req.body;
+  if (!name || !province || !district || !headCoach) {
+    return res.status(400).json({ error: "Missing required club fields: name, province, district, headCoach" });
+  }
+
+  const baseSlug = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const slug = mockClubs.some((c) => c.slug === baseSlug)
+    ? `${baseSlug}-${Date.now().toString().slice(-4)}`
+    : baseSlug;
+
+  const newClub = {
+    slug,
+    name: name.trim(),
+    province,
+    district: district.trim(),
+    city: (city || district).trim(),
+    headCoach: headCoach.trim(),
+    email: email || `info@${slug}.rw`,
+    phone: phone || "+250 788 000 000",
+    athletes: Number(athletes) || 0,
+    founded: Number(founded) || new Date().getFullYear(),
+    schedule: schedule || "Mon, Wed, Fri 17:30 - 19:30",
+    description: description || `Official FERWAKA accredited karate dojo located in ${district}, ${province}.`,
+  };
+
+  mockClubs.unshift(newClub);
+
+  mockAuditLogs.unshift({
+    id: mockAuditLogs.length + 1,
+    user: req.user?.email || "Super Admin",
+    action: "REGISTER_CLUB",
+    module: "Clubs",
+    record: newClub.slug,
+    date: new Date().toISOString().replace("T", " ").substring(0, 16),
+    status: "Success",
+  });
+
+  res.status(201).json(newClub);
+});
+
+router.delete("/clubs/:slug", requireRole(["SUPER_ADMIN"]), (req, res) => {
+  const { slug } = req.params;
+  const index = mockClubs.findIndex((c) => c.slug === slug);
+  if (index === -1) {
+    return res.status(404).json({ error: "Club not found" });
+  }
+
+  const removed = mockClubs.splice(index, 1)[0];
+  mockAuditLogs.unshift({
+    id: mockAuditLogs.length + 1,
+    user: req.user?.email || "Super Admin",
+    action: "REVOKE_CLUB_AFFILIATION",
+    module: "Clubs",
+    record: slug,
+    date: new Date().toISOString().replace("T", " ").substring(0, 16),
+    status: "Success",
+  });
+
+  res.json({ message: `Club ${removed.name} affiliation successfully revoked`, slug });
+});
+
 // --- AUDIT LOGS ---
 router.get("/audit-logs", requireRole(["SUPER_ADMIN", "FEDERATION_ADMIN"]), (req, res) => {
   res.json(mockAuditLogs);

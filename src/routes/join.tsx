@@ -35,8 +35,8 @@ function JoinRegistrationPage() {
     email: "",
     province: "Kigali City",
     district: "Gasabo",
-    club: clubs[0].name,
-    coach: clubs[0].headCoach,
+    club: clubs[0]?.name || "Kigali Shotokan Dojo",
+    coach: clubs[0]?.headCoach || "Sensei Emmanuel Habimana",
     emergencyName: "",
     emergencyPhone: "",
     medicalNotes: "No known cardiovascular issues; fully cleared for sparring.",
@@ -60,7 +60,7 @@ function JoinRegistrationPage() {
       type: "Official Athlete Affiliation & Sports License",
       recipientName: `${formData.firstName} ${formData.lastName}`.trim(),
       achievement: `${formData.beltLevel} (${formData.discipline} Specialist)`,
-      issueDate: new Date().toISOString().split("T")[0],
+      issueDate: new Date().toISOString().split("T")[0] || "2026-03-21",
       clubOrRole: `${formData.club} · ${formData.province}`,
     });
   };

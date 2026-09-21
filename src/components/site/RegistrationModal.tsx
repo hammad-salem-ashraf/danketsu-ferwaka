@@ -9,8 +9,8 @@ interface RegistrationModalProps {
 
 export function RegistrationModal({ competition, onClose }: RegistrationModalProps) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [selectedAthlete, setSelectedAthlete] = useState(athletes[0].name);
-  const [selectedClub, setSelectedClub] = useState(clubs[0].name);
+  const [selectedAthlete, setSelectedAthlete] = useState(athletes[0]?.name || "");
+  const [selectedClub, setSelectedClub] = useState(clubs[0]?.name || "");
   const [selectedCategory, setSelectedCategory] = useState("Senior Male Kumite -75 kg");
   const [paymentMethod, setPaymentMethod] = useState<"momo" | "airtel" | "bank" | "card">("momo");
   const [phone, setPhone] = useState("+250 788 123 456");

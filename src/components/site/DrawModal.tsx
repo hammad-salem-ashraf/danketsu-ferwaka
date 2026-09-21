@@ -8,7 +8,7 @@ export interface MatchNode {
   matchNumber: number;
   athleteA: { name: string; club: string; score: number };
   athleteB: { name: string; club: string; score: number };
-  winner?: string;
+  winner?: string | undefined;
   status: "Upcoming" | "Live" | "Completed";
 }
 
