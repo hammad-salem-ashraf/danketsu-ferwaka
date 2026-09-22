@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AthletesRouteImport } from './routes/athletes'
@@ -26,10 +27,15 @@ import { Route as MediaRouteImport } from './routes/media'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as OfficialsRouteImport } from './routes/officials'
 import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as AuthenticatedClubRouteImport } from './routes/_authenticated/club'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -112,6 +118,11 @@ const RankingsRoute = RankingsRouteImport.update({
   path: '/rankings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedClubRoute = AuthenticatedClubRouteImport.update({
+  id: '/club',
+  path: '/club',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -131,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/news': typeof NewsRoute
   '/officials': typeof OfficialsRoute
   '/rankings': typeof RankingsRoute
+  '/club': typeof AuthenticatedClubRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -150,10 +162,12 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/officials': typeof OfficialsRoute
   '/rankings': typeof RankingsRoute
+  '/club': typeof AuthenticatedClubRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/athletes': typeof AthletesRoute
@@ -170,6 +184,7 @@ export interface FileRoutesById {
   '/news': typeof NewsRoute
   '/officials': typeof OfficialsRoute
   '/rankings': typeof RankingsRoute
+  '/_authenticated/club': typeof AuthenticatedClubRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -191,6 +206,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/officials'
     | '/rankings'
+    | '/club'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -210,9 +226,11 @@ export interface FileRouteTypes {
     | '/news'
     | '/officials'
     | '/rankings'
+    | '/club'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/admin'
     | '/athletes'
@@ -229,10 +247,12 @@ export interface FileRouteTypes {
     | '/news'
     | '/officials'
     | '/rankings'
+    | '/_authenticated/club'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AthletesRoute: typeof AthletesRoute
@@ -258,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -372,11 +399,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RankingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/club': {
+      id: '/_authenticated/club'
+      path: '/club'
+      fullPath: '/club'
+      preLoaderRoute: typeof AuthenticatedClubRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedClubRoute: typeof AuthenticatedClubRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedClubRoute: AuthenticatedClubRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AthletesRoute: AthletesRoute,
