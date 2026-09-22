@@ -14,16 +14,268 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      club_athletes: {
+        Row: {
+          belt: string | null
+          birth_year: number | null
+          club_id: string
+          created_at: string
+          discipline: string | null
+          full_name: string
+          gender: string | null
+          id: string
+          license_id: string | null
+          status: string
+        }
+        Insert: {
+          belt?: string | null
+          birth_year?: number | null
+          club_id: string
+          created_at?: string
+          discipline?: string | null
+          full_name: string
+          gender?: string | null
+          id?: string
+          license_id?: string | null
+          status?: string
+        }
+        Update: {
+          belt?: string | null
+          birth_year?: number | null
+          club_id?: string
+          created_at?: string
+          discipline?: string | null
+          full_name?: string
+          gender?: string | null
+          id?: string
+          license_id?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "club_athletes_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      club_coaches: {
+        Row: {
+          club_id: string
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          level: string | null
+          phone: string | null
+          specialization: string | null
+          status: string
+        }
+        Insert: {
+          club_id: string
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          level?: string | null
+          phone?: string | null
+          specialization?: string | null
+          status?: string
+        }
+        Update: {
+          club_id?: string
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          level?: string | null
+          phone?: string | null
+          specialization?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "club_coaches_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      club_entries: {
+        Row: {
+          athlete_name: string
+          category: string | null
+          club_id: string
+          competition: string
+          created_at: string
+          id: string
+          notes: string | null
+          status: string
+        }
+        Insert: {
+          athlete_name: string
+          category?: string | null
+          club_id: string
+          competition: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          status?: string
+        }
+        Update: {
+          athlete_name?: string
+          category?: string | null
+          club_id?: string
+          competition?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "club_entries_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clubs: {
+        Row: {
+          admin_email: string | null
+          admin_user_id: string | null
+          city: string | null
+          created_at: string
+          description: string | null
+          district: string | null
+          email: string | null
+          founded: number | null
+          head_coach: string | null
+          id: string
+          logo_url: string | null
+          name: string
+          phone: string | null
+          province: string
+          schedule: string | null
+          slug: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          admin_email?: string | null
+          admin_user_id?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          district?: string | null
+          email?: string | null
+          founded?: number | null
+          head_coach?: string | null
+          id?: string
+          logo_url?: string | null
+          name: string
+          phone?: string | null
+          province?: string
+          schedule?: string | null
+          slug: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          admin_email?: string | null
+          admin_user_id?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          district?: string | null
+          email?: string | null
+          founded?: number | null
+          head_coach?: string | null
+          id?: string
+          logo_url?: string | null
+          name?: string
+          phone?: string | null
+          province?: string
+          schedule?: string | null
+          slug?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          photo_url: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          photo_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          photo_url?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_club_admin: {
+        Args: { _club_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "superadmin" | "club_admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +402,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["superadmin", "club_admin"],
+    },
   },
 } as const
