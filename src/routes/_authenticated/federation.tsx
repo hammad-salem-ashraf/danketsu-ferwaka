@@ -72,10 +72,16 @@ function FederationPage() {
     setBusy(true); setErr(null); setMsg(null);
     try {
       const res = await register({
-        data: {
-          ...(({ founded: _f, ...rest }) => rest)(form),
-          ...(form.founded ? { founded: Number(form.founded) } : {}),
-          redirectTo: `${window.location.origin}/reset-password`,
+        data: (() => {
+          const { founded, ...rest } = form;
+          const payload: Parameters<typeof registerClubWithAdmin>[0]["data"] = {
+            ...rest,
+            redirectTo: `${window.location.origin}/reset-password`,
+          };
+          if (founded) payload.founded = Number(founded);
+          return payload;
+        })(),
+        _unused: undefined,
         },
       });
       setMsg(res.invited
