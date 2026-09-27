@@ -61,7 +61,7 @@ export function SiteHeader() {
 
             {/* Portal & Dashboard Quick Links */}
             <Link
-              to="/admin"
+              to="/federation"
               className="hidden lg:inline-flex items-center gap-1.5 rounded-sm border border-gold/40 bg-gold/10 px-3 py-1.5 font-display text-xs tracking-widest uppercase text-gold hover:bg-gold/20 transition-colors"
             >
               <Shield className="size-3.5" /> Portal
@@ -140,7 +140,7 @@ export function SiteHeader() {
               </Link>
             </div>
             <Link
-              to="/admin"
+              to="/federation"
               onClick={() => setOpen(false)}
               className="col-span-2 text-center rounded-sm border border-gold/40 bg-gold/10 py-2 font-display text-xs tracking-widest uppercase text-gold"
             >
