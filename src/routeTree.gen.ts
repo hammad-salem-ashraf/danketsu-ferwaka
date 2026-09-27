@@ -27,7 +27,9 @@ import { Route as MediaRouteImport } from './routes/media'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as OfficialsRouteImport } from './routes/officials'
 import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedClubRouteImport } from './routes/_authenticated/club'
+import { Route as AuthenticatedFederationRouteImport } from './routes/_authenticated/federation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -118,9 +120,19 @@ const RankingsRoute = RankingsRouteImport.update({
   path: '/rankings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedClubRoute = AuthenticatedClubRouteImport.update({
   id: '/club',
   path: '/club',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFederationRoute = AuthenticatedFederationRouteImport.update({
+  id: '/federation',
+  path: '/federation',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
@@ -142,7 +154,9 @@ export interface FileRoutesByFullPath {
   '/news': typeof NewsRoute
   '/officials': typeof OfficialsRoute
   '/rankings': typeof RankingsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/club': typeof AuthenticatedClubRoute
+  '/federation': typeof AuthenticatedFederationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -162,7 +176,9 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/officials': typeof OfficialsRoute
   '/rankings': typeof RankingsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/club': typeof AuthenticatedClubRoute
+  '/federation': typeof AuthenticatedFederationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -184,7 +200,9 @@ export interface FileRoutesById {
   '/news': typeof NewsRoute
   '/officials': typeof OfficialsRoute
   '/rankings': typeof RankingsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/club': typeof AuthenticatedClubRoute
+  '/_authenticated/federation': typeof AuthenticatedFederationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -206,7 +224,9 @@ export interface FileRouteTypes {
     | '/news'
     | '/officials'
     | '/rankings'
+    | '/reset-password'
     | '/club'
+    | '/federation'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -226,7 +246,9 @@ export interface FileRouteTypes {
     | '/news'
     | '/officials'
     | '/rankings'
+    | '/reset-password'
     | '/club'
+    | '/federation'
   id:
     | '__root__'
     | '/'
@@ -247,7 +269,9 @@ export interface FileRouteTypes {
     | '/news'
     | '/officials'
     | '/rankings'
+    | '/reset-password'
     | '/_authenticated/club'
+    | '/_authenticated/federation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -269,6 +293,7 @@ export interface RootRouteChildren {
   NewsRoute: typeof NewsRoute
   OfficialsRoute: typeof OfficialsRoute
   RankingsRoute: typeof RankingsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -399,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RankingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/club': {
       id: '/_authenticated/club'
       path: '/club'
@@ -406,15 +438,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClubRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/federation': {
+      id: '/_authenticated/federation'
+      path: '/federation'
+      fullPath: '/federation'
+      preLoaderRoute: typeof AuthenticatedFederationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedClubRoute: typeof AuthenticatedClubRoute
+  AuthenticatedFederationRoute: typeof AuthenticatedFederationRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedClubRoute: AuthenticatedClubRoute,
+  AuthenticatedFederationRoute: AuthenticatedFederationRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -439,6 +480,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsRoute: NewsRoute,
   OfficialsRoute: OfficialsRoute,
   RankingsRoute: RankingsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
