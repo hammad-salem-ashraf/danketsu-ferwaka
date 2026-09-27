@@ -73,7 +73,7 @@ function FederationPage() {
     try {
       const res = await register({
         data: {
-          ...form,
+          ...(({ founded: _f, ...rest }) => rest)(form),
           ...(form.founded ? { founded: Number(form.founded) } : {}),
           redirectTo: `${window.location.origin}/reset-password`,
         },
