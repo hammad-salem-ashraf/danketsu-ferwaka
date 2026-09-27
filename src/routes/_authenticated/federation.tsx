@@ -71,19 +71,13 @@ function FederationPage() {
     e.preventDefault();
     setBusy(true); setErr(null); setMsg(null);
     try {
-      const res = await register({
-        data: (() => {
-          const { founded, ...rest } = form;
-          const payload: Parameters<typeof registerClubWithAdmin>[0]["data"] = {
-            ...rest,
-            redirectTo: `${window.location.origin}/reset-password`,
-          };
-          if (founded) payload.founded = Number(founded);
-          return payload;
-        })(),
-        _unused: undefined,
-        },
-      });
+      const { founded, ...rest } = form;
+      const payload = {
+        ...rest,
+        redirectTo: `${window.location.origin}/reset-password`,
+        ...(founded ? { founded: Number(founded) } : {}),
+      } as typeof rest & { redirectTo: string; founded?: number };
+      const res = await register({ data: payload });
       setMsg(res.invited
         ? `Club registered. An invitation was emailed to ${form.adminEmail}.`
         : `Club registered and linked to the existing account ${form.adminEmail}. They can sign in now.`);
